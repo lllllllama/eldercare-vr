@@ -1,0 +1,303 @@
+{
+  "source": "八段锦.mp4",
+  "source_sha256": "72c76ae11ba44ad20bfa1f576721646aea3819409075b228a293af3979770033",
+  "preview_only": false,
+  "revision": 2,
+  "removed_previous_ids": [
+    8,
+    9
+  ],
+  "segment_count": 11,
+  "preparation_seconds": 3,
+  "recovery_seconds": 3,
+  "total_seconds": 281.8,
+  "segments": [
+    {
+      "id": 0,
+      "file": "00_preparation.mp4",
+      "title": "无极桩与抱球预备",
+      "original_ids": [
+        0,
+        1
+      ],
+      "body_start_frame": 300,
+      "body_end_frame": 982,
+      "pre_roll_seconds": 3,
+      "post_roll_seconds": 3,
+      "source_read_start": 9.0,
+      "source_read_end": 42.28,
+      "left_pad_seconds": 0,
+      "right_pad_seconds": 0,
+      "expected_duration": 33.28,
+      "sha256": "3f0894c123bc28e85de47a68ca34efe2cce86056c286ae0d28f1513bb18a4abe",
+      "body_seconds": 27.28,
+      "overlap_with_previous_seconds": 0,
+      "movement_id": "Baduanjin_Guoti_00_WujiZhuang",
+      "movement_name": "无极桩与抱球预备",
+      "asset_guid": "ad7885f0fb16423bb82b2708536501d6"
+    },
+    {
+      "id": 1,
+      "file": "01_lift_heaven.mp4",
+      "title": "两手托天理三焦（前两遍）",
+      "original_ids": [
+        2
+      ],
+      "body_start_frame": 982,
+      "body_end_frame": 1830,
+      "source_spans": [
+        [
+          36.28,
+          73.2
+        ]
+      ],
+      "source_read_start": 36.28,
+      "source_read_end": 73.2,
+      "pre_roll_seconds": 3,
+      "post_roll_seconds": 3,
+      "expected_duration": 39.92,
+      "cycles": 2,
+      "recovery_mode": "hold_final_pose_and_silent_fade",
+      "sha256": "dbd1b13373866a378d5dca21b3f424ae1ba629ea6c469ec15e8ecebd196edd8e",
+      "body_seconds": 33.92,
+      "overlap_with_previous_seconds": 6.0,
+      "movement_id": "Baduanjin_Guoti_02_LiangshouTuotian",
+      "movement_name": "两手托天理三焦（两遍）",
+      "asset_guid": "bd9efc794c6646629d72ac12305a8457"
+    },
+    {
+      "id": 2,
+      "file": "02_right_bow.mp4",
+      "title": "右开弓与并步回收",
+      "original_ids": [
+        3,
+        4
+      ],
+      "body_start_frame": 3436,
+      "body_end_frame": 3774,
+      "pre_roll_seconds": 3,
+      "post_roll_seconds": 3,
+      "source_read_start": 134.44,
+      "source_read_end": 153.96,
+      "left_pad_seconds": 0,
+      "right_pad_seconds": 0,
+      "expected_duration": 19.52000000000001,
+      "sha256": "a51e01fa1c70d1abaa4ed44d2499d6324fbee242bea23d9ca795e732f5788f19",
+      "body_seconds": 13.52,
+      "overlap_with_previous_seconds": 0,
+      "movement_id": "Baduanjin_Guoti_03_YouKaigong",
+      "movement_name": "右开弓与并步回收",
+      "asset_guid": "04019364675a4ac0af2e02e2c9145c58"
+    },
+    {
+      "id": 3,
+      "file": "03_left_bow.mp4",
+      "title": "左开弓与并步回收",
+      "original_ids": [
+        5,
+        6
+      ],
+      "body_start_frame": 4545,
+      "body_end_frame": 4916,
+      "pre_roll_seconds": 3,
+      "post_roll_seconds": 3,
+      "source_read_start": 178.8,
+      "source_read_end": 199.64,
+      "left_pad_seconds": 0,
+      "right_pad_seconds": 0,
+      "expected_duration": 20.839999999999975,
+      "sha256": "7d7401339de9fe9e9bf7a54c578450ab89019343dd008d95586c22de23ad4724",
+      "body_seconds": 14.84,
+      "overlap_with_previous_seconds": 0,
+      "movement_id": "Baduanjin_Guoti_05_ZuoKaigong",
+      "movement_name": "左开弓与并步回收",
+      "asset_guid": "f12ada9852fd48038fa1185d59e0dc43"
+    },
+    {
+      "id": 4,
+      "file": "04_right_lift_lower.mp4",
+      "title": "右上举与下落复位",
+      "original_ids": [
+        7,
+        8
+      ],
+      "body_start_frame": 5645,
+      "body_end_frame": 5928,
+      "pre_roll_seconds": 3,
+      "post_roll_seconds": 3,
+      "source_read_start": 222.8,
+      "source_read_end": 240.12,
+      "left_pad_seconds": 0,
+      "right_pad_seconds": 0,
+      "expected_duration": 17.319999999999993,
+      "sha256": "68c7db5a4f5f36e196060746f55a39bb4502a2773f31b63713943bdc2ff38c69",
+      "body_seconds": 11.32,
+      "overlap_with_previous_seconds": 0,
+      "movement_id": "Baduanjin_Guoti_07_YouShangju",
+      "movement_name": "右上举与下落",
+      "asset_guid": "7b95e0b9b24648909d1ecc52b8f88cdc"
+    },
+    {
+      "id": 5,
+      "file": "05_left_lift_lower.mp4",
+      "title": "左上举与下落复位",
+      "original_ids": [
+        9,
+        10
+      ],
+      "body_start_frame": 6530,
+      "body_end_frame": 6828,
+      "pre_roll_seconds": 3,
+      "post_roll_seconds": 3,
+      "source_read_start": 258.2,
+      "source_read_end": 276.12,
+      "left_pad_seconds": 0,
+      "right_pad_seconds": 0,
+      "expected_duration": 17.920000000000016,
+      "sha256": "f873f6bcd8bcd4f1b081055e2041d267051b9558f009d0ed5fa2093075638cbc",
+      "body_seconds": 11.92,
+      "overlap_with_previous_seconds": 0,
+      "movement_id": "Baduanjin_Guoti_09_ZuoShangju",
+      "movement_name": "左上举与下落",
+      "asset_guid": "30fbc9f5f4f44120aaff70125a9d1740"
+    },
+    {
+      "id": 6,
+      "file": "06_right_look_return.mp4",
+      "title": "右后瞧与转正",
+      "original_ids": [
+        11,
+        12
+      ],
+      "body_start_frame": 7459,
+      "body_end_frame": 7745,
+      "pre_roll_seconds": 3,
+      "post_roll_seconds": 3,
+      "source_read_start": 295.36,
+      "source_read_end": 312.8,
+      "left_pad_seconds": 0,
+      "right_pad_seconds": 0,
+      "expected_duration": 17.439999999999998,
+      "sha256": "12e46901ae3d45adb390a5d2a126fe097896c4d129867fa183488cdc85d81787",
+      "body_seconds": 11.44,
+      "overlap_with_previous_seconds": 0,
+      "movement_id": "Baduanjin_Guoti_11_YouHouqiao",
+      "movement_name": "右后瞧与转正",
+      "asset_guid": "8f76452400f0469ca95ba4babddcff85"
+    },
+    {
+      "id": 7,
+      "file": "07_left_look_return.mp4",
+      "title": "左后瞧与转正",
+      "original_ids": [
+        13,
+        14
+      ],
+      "body_start_frame": 8345,
+      "body_end_frame": 8674,
+      "pre_roll_seconds": 3,
+      "post_roll_seconds": 3,
+      "source_read_start": 330.8,
+      "source_read_end": 349.96,
+      "left_pad_seconds": 0,
+      "right_pad_seconds": 0,
+      "expected_duration": 19.159999999999968,
+      "sha256": "3c70ea1de362e06d2d5dcef9c196ac5805c611c2f088af3e1112c45812f4398e",
+      "body_seconds": 13.16,
+      "overlap_with_previous_seconds": 0,
+      "movement_id": "Baduanjin_Guoti_13_ZuoHouqiao",
+      "movement_name": "左后瞧与转正",
+      "asset_guid": "f21c8081dc194ef7b5f43d51dba63629"
+    },
+    {
+      "id": 10,
+      "file": "10_punch_both_sides.mp4",
+      "title": "攒拳（左右各两遍，含结束复位）",
+      "original_ids": [
+        23,
+        24,
+        25,
+        26
+      ],
+      "body_start_frame": 14883,
+      "body_end_frame": 15860,
+      "source_spans": [
+        [
+          592.32,
+          634.4
+        ],
+        [
+          650.44,
+          655.4
+        ]
+      ],
+      "source_read_start": 592.32,
+      "source_read_end": 655.4,
+      "pre_roll_seconds": 3,
+      "post_roll_seconds": 3,
+      "expected_duration": 49.96,
+      "cycles": 2,
+      "recovery_mode": "hold_final_pose_and_silent_fade",
+      "sha256": "53bc941639c6df8c8b1adfbaba2d26b67f3d3d403a8098bb43a1e1db1b5ec90f",
+      "body_seconds": 43.96,
+      "overlap_with_previous_seconds": 0,
+      "movement_id": "Baduanjin_Guoti_23_CuanquanMabu",
+      "movement_name": "左右出拳收拳（各两遍）",
+      "asset_guid": "d0a052a1cf2a459d8986afa4f248f7d1"
+    },
+    {
+      "id": 11,
+      "file": "11_heel_raises.mp4",
+      "title": "背后七颠（仅前两遍）",
+      "original_ids": [
+        27
+      ],
+      "body_start_frame": 16385,
+      "body_end_frame": 16680,
+      "source_spans": [
+        [
+          652.4,
+          667.2
+        ]
+      ],
+      "source_read_start": 652.4,
+      "source_read_end": 667.2,
+      "pre_roll_seconds": 3,
+      "post_roll_seconds": 3,
+      "expected_duration": 17.8,
+      "cycles": 2,
+      "recovery_mode": "hold_final_pose_and_silent_fade",
+      "sha256": "72969229f97285ef33b5763470af650affaed1f716f37abce8fe9524a7179736",
+      "body_seconds": 11.8,
+      "overlap_with_previous_seconds": 3.0,
+      "movement_id": "Baduanjin_Guoti_27_Tizhong",
+      "movement_name": "提踵（两遍）",
+      "asset_guid": "69ee5ec49931480b8f1286a2b9ea2693"
+    },
+    {
+      "id": 12,
+      "file": "12_closing.mp4",
+      "title": "双手抱腹与收势调息",
+      "original_ids": [
+        28,
+        29
+      ],
+      "body_start_frame": 17584,
+      "body_end_frame": 18150,
+      "pre_roll_seconds": 3,
+      "post_roll_seconds": 3,
+      "source_read_start": 700.36,
+      "source_read_end": 726.0,
+      "left_pad_seconds": 0,
+      "right_pad_seconds": 3.0,
+      "expected_duration": 28.639999999999986,
+      "sha256": "279c33bf35100f797a32c58e4922a8aea6b4f58fb510b42b3d1a7b34b4d16fa5",
+      "body_seconds": 22.64,
+      "overlap_with_previous_seconds": 0,
+      "movement_id": "Baduanjin_Guoti_28_ShuangshouBaofu",
+      "movement_name": "抱腹与收势调息",
+      "asset_guid": "3517d64bd08f43ca8fe351d398205c12"
+    }
+  ],
+  "installed_asset_folder": "Assets/_Project/Videos/Rehab/Baduanjin/GuotiMerged"
+}

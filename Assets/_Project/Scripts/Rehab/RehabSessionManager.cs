@@ -82,6 +82,9 @@ namespace PicoElderCare.Rehab
         private float _currentMovementDurationSeconds;
         private bool _currentMovementVideoStarted;
         private bool _currentMovementUsesVideoTimer;
+        private float _videoNoProgressSeconds;
+        private float _lastVideoProgressTime = -1f;
+        private bool _videoDecodeFailed;
         private RehabTrainingFlowState _trainingFlowState = RehabTrainingFlowState.Idle;
         private readonly RehabBodySample _providerBodySample = new RehabBodySample();
         private RehabPoseProviderSelector _subscribedPoseProviderSelector;
@@ -301,6 +304,7 @@ namespace PicoElderCare.Rehab
             if (startFlowController != null)
             {
                 startFlowController.ResetFlow();
+                startFlowController.preparationIncludedInVideo = TryGetCurrentVideoPadding(out _, out _);
             }
 
             PrepareCurrentMovementTimer();
@@ -355,7 +359,7 @@ namespace PicoElderCare.Rehab
                 default:
                     movementEvaluator.trainingMode = RehabTrainingMode.Baduanjin;
                     movementEvaluator.movementDefinitions = useGuotiDetailedBaduanjin
-                        ? BaduanjinGuotiDetailedCatalog.CreateMovements()
+                        ? BaduanjinGuotiDetailedCatalog.CreateMergedMovements()
                         : BaduanjinEvaluator.CreateDefaultMovements();
                     break;
             }
@@ -544,6 +548,7 @@ namespace PicoElderCare.Rehab
 
         private void TickActiveTraining(RehabPoseSample sample, RehabSafetyState safety)
         {
+            if (TickVideoPreparationOrRecovery(safety.pauseCount)) return;
             var deltaTime = Mathf.Max(0f, Time.deltaTime);
             _elapsedTrainingSeconds += deltaTime;
             if (_currentMovementUsesVideoTimer)
@@ -625,6 +630,7 @@ namespace PicoElderCare.Rehab
 
         private void FinishCurrentMovementByTimer(int safetyWarningCount)
         {
+            bool recoveryIncluded = !_videoDecodeFailed && TryGetCurrentVideoPadding(out _, out _);
             var completedMovement = movementEvaluator != null ? movementEvaluator.CurrentMovement : null;
             var completedMovementName = completedMovement != null ? completedMovement.movementName : string.Empty;
             _trainingFlowState = RehabTrainingFlowState.MovementRecovery;
@@ -650,6 +656,11 @@ namespace PicoElderCare.Rehab
             PrepareCurrentMovementTimer();
             RefreshTitle();
             var nextMovement = movementEvaluator != null ? movementEvaluator.CurrentMovement : null;
+            if (recoveryIncluded && TryGetCurrentVideoPadding(out _, out _))
+            {
+                StartOrResumeCurrentMovement(false);
+                return;
+            }
             if (startFlowController != null)
             {
                 startFlowController.BeginMovementRecovery(
@@ -666,6 +677,9 @@ namespace PicoElderCare.Rehab
 
         private void PrepareCurrentMovementTimer()
         {
+            _videoNoProgressSeconds = 0f;
+            _lastVideoProgressTime = -1f;
+            _videoDecodeFailed = false;
             _currentMovementDurationSeconds = ResolveCurrentMovementDurationSeconds();
             _currentMovementRemainingSeconds = _currentMovementDurationSeconds;
             _currentMovementUsesVideoTimer = CurrentMovementHasVideoDuration();
@@ -679,6 +693,8 @@ namespace PicoElderCare.Rehab
             if (TryResolveCurrentMovementVideoDuration(out var videoDuration))
             {
                 duration = videoDuration + videoDurationPaddingSeconds;
+                if (TryGetCurrentVideoPadding(out var preparation, out var recovery))
+                    return Mathf.Max(0.1f, videoDuration - preparation - recovery);
             }
 
             return Mathf.Clamp(
@@ -715,9 +731,69 @@ namespace PicoElderCare.Rehab
             }
 
             var remaining = videoGuideController.GetCurrentVideoRemainingSeconds(_currentMovementRemainingSeconds);
+            if (TryGetCurrentVideoPadding(out _, out var recovery)) remaining -= recovery;
             _currentMovementRemainingSeconds = Mathf.Min(
                 _currentMovementDurationSeconds,
                 Mathf.Max(0f, remaining + Mathf.Max(0f, videoDurationPaddingSeconds)));
+        }
+
+        private bool TryGetCurrentVideoPadding(out float preparation, out float recovery)
+        {
+            preparation = recovery = 0f;
+            var movement = movementEvaluator != null ? movementEvaluator.CurrentMovement : null;
+            return movement != null && videoGuideController != null &&
+                videoGuideController.TryGetVideoPadding(movement.movementId.ToString(), movement.movementName,
+                    out preparation, out recovery);
+        }
+
+        private bool TickVideoPreparationOrRecovery(int safetyWarningCount)
+        {
+            if (!_currentMovementUsesVideoTimer || _videoDecodeFailed ||
+                !TryGetCurrentVideoPadding(out var preparation, out var recovery)) return false;
+
+            // Retain the stable scene-authored VideoPlayer and RenderTexture.
+            // This guard runs from the session Update, so a disabled or stalled
+            // video component cannot leave the training waiting indefinitely.
+            var time = videoGuideController.GetCurrentVideoTimeSeconds();
+            if (videoGuideController.CurrentVideoReachedEnd())
+            {
+                FinishCurrentMovementByTimer(safetyWarningCount);
+                return true;
+            }
+            _videoNoProgressSeconds = time > _lastVideoProgressTime + 0.001f
+                ? 0f : _videoNoProgressSeconds + Mathf.Max(0f, Time.deltaTime);
+            _lastVideoProgressTime = time;
+            if (_videoNoProgressSeconds >= 5f)
+            {
+                _videoDecodeFailed = true;
+                _currentMovementUsesVideoTimer = false;
+                videoGuideController.StopAndHide();
+                Debug.LogWarning("Rehab video made no progress for 5 seconds; continuing with the movement timer.", this);
+                return false;
+            }
+
+            if (time < preparation)
+            {
+                ShowVideoPaddingPrompt("请准备，下一式即将开始", preparation - time);
+                return true;
+            }
+            var duration = videoGuideController.GetCurrentVideoDurationSeconds();
+            if (duration > 0f && time >= duration - recovery)
+            {
+                _currentMovementRemainingSeconds = 0f;
+                ShowVideoPaddingPrompt("本动作已完成，请自然呼吸，稍作休息", duration - time);
+                return true;
+            }
+            return false;
+        }
+
+        private void ShowVideoPaddingPrompt(string message, float remaining)
+        {
+            string timer = Mathf.CeilToInt(Mathf.Max(0f, remaining)).ToString();
+            SetStatus(message);
+            if (timerText != null) timerText.text = timer;
+            if (uiController != null)
+                uiController.SetFlowPrompt(GetCurrentMovementDisplayName(), message, timer, message);
         }
 
         private bool ShouldFinishCurrentMovementByTimer()
@@ -1341,6 +1417,8 @@ namespace PicoElderCare.Rehab
                     evaluation,
                     safety,
                     Mathf.Max(0f, _currentMovementRemainingSeconds));
+                if (_videoDecodeFailed && !safety.isPaused)
+                    uiController.SetSafetyPrompt("视频暂不可用，请按动作提示继续训练");
             }
         }
 

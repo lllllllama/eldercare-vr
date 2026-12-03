@@ -31,6 +31,9 @@ namespace PicoElderCare.Rehab
 
         private RehabMovementId _activeMovementId;
         private bool _hasBaseline;
+        private RehabPoseSample _neutralSample;
+        private RehabPoseSample _lastEvaluationSample;
+        private int _activeEvaluationStep = -1;
         private Vector3 _baselineHeadPosition;
         private float _baselineYaw;
         private float _lastYaw;
@@ -40,6 +43,9 @@ namespace PicoElderCare.Rehab
         public void ResetForMovement(RehabMovementId movementId, RehabPoseSample sample)
         {
             _activeMovementId = movementId;
+            _neutralSample = sample;
+            _lastEvaluationSample = sample;
+            _activeEvaluationStep = -1;
             _hasBaseline = sample.hasHead;
             _baselineHeadPosition = sample.hasHead ? sample.headPosition : Vector3.zero;
             _baselineYaw = sample.hasHead ? GetYaw(sample.headRotation) : 0f;
@@ -74,15 +80,33 @@ namespace PicoElderCare.Rehab
                 return Invalid("等待头显和左右手柄追踪");
             }
 
-            if (!_hasBaseline || _activeMovementId != movement.movementId)
+            var step = movement.GetStep(stepIndex);
+            var mappedStep = step != null && step.useEvaluationMovementId;
+            var evaluationId = mappedStep ? step.evaluationMovementId : movement.movementId;
+            if (mappedStep && _hasBaseline &&
+                (_activeMovementId != evaluationId || _activeEvaluationStep != stepIndex))
             {
-                ResetForMovement(movement.movementId, sample);
+                // Keep the original neutral frame when a merged video advances to its next action.
+                var previousSample = _lastEvaluationSample;
+                ResetForMovement(evaluationId, _neutralSample);
+                // The preceding peak also starts the return phase; do not ask for another peak.
+                guotiDetailed.Reset(evaluationId, _neutralSample, previousSample);
+                guotiDetailed.Evaluate(evaluationId, previousSample, 0f);
             }
+            else if (!_hasBaseline || _activeMovementId != evaluationId)
+            {
+                ResetForMovement(evaluationId, sample);
+            }
+            _activeEvaluationStep = stepIndex;
+            _lastEvaluationSample = sample;
 
-            if (BaduanjinGuotiDetailedEvaluator.IsDetailedMovement(movement.movementId))
+            if (BaduanjinGuotiDetailedEvaluator.IsDetailedMovement(evaluationId))
             {
                 if (guotiDetailed == null) guotiDetailed = new BaduanjinGuotiDetailedEvaluator();
-                return guotiDetailed.Evaluate(movement.movementId, sample, deltaTime);
+                var result = guotiDetailed.Evaluate(evaluationId, sample, deltaTime);
+                if (mappedStep)
+                    result.completion01 = (stepIndex + Mathf.Clamp01(result.completion01)) / Mathf.Max(1, movement.StepCount);
+                return result;
             }
 
             switch (movement.movementId)

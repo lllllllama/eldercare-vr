@@ -73,14 +73,15 @@ namespace PicoElderCare.Rehab
         private float _smoothedWristSpeed;
         private float _smoothedYawSpeed;
 
-        public void Reset(RehabMovementId movementId, RehabPoseSample neutralSample)
+        public void Reset(RehabMovementId movementId, RehabPoseSample neutralSample, RehabPoseSample? initialSample = null)
         {
             _activeMovementId = movementId;
             _sessionFrame = RehabSessionFrame.Capture(neutralSample, 0.05f, 0.26f);
             _phase = GuotiSlicePhase.WaitingForStart;
-            _movementStartSample = neutralSample;
-            _previousSample = neutralSample;
-            _hasPreviousSample = neutralSample.IsValid;
+            // A merged return keeps the neutral body frame but measures motion from its preceding peak.
+            _movementStartSample = initialSample ?? neutralSample;
+            _previousSample = _movementStartSample;
+            _hasPreviousSample = _previousSample.IsValid;
             _maximumWristDisplacement = 0f;
             _maximumYawDisplacement = 0f;
             _smoothedWristSpeed = 0f;

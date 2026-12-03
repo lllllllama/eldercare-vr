@@ -1,0 +1,249 @@
+{
+  "source": "八段锦.mp4",
+  "fps": 25,
+  "segments": [
+    {
+      "id": 0,
+      "file": "00_wuji_zhuang.mp4",
+      "original_body_start_seconds": 0,
+      "body_start_frame": 0,
+      "body_end_frame": 382,
+      "reselected": false
+    },
+    {
+      "id": 1,
+      "file": "01_baoqiu_zhuang.mp4",
+      "original_body_start_seconds": 15.3,
+      "body_start_frame": 382,
+      "body_end_frame": 982,
+      "reselected": false
+    },
+    {
+      "id": 2,
+      "file": "02_liangshou_tuotian.mp4",
+      "original_body_start_seconds": 39.267,
+      "body_start_frame": 982,
+      "body_end_frame": 1441,
+      "reselected": false
+    },
+    {
+      "id": 3,
+      "file": "03_you_kaigong.mp4",
+      "original_body_start_seconds": 137.433,
+      "body_start_frame": 3436,
+      "body_end_frame": 3642,
+      "reselected": false
+    },
+    {
+      "id": 4,
+      "file": "04_you_kaigong_bingbu.mp4",
+      "original_body_start_seconds": 145.667,
+      "body_start_frame": 3642,
+      "body_end_frame": 3774,
+      "reselected": false
+    },
+    {
+      "id": 5,
+      "file": "05_zuo_kaigong.mp4",
+      "original_body_start_seconds": 150.967,
+      "body_start_frame": 3774,
+      "body_end_frame": 3980,
+      "reselected": false
+    },
+    {
+      "id": 6,
+      "file": "06_zuo_kaigong_bingbu.mp4",
+      "original_body_start_seconds": 159.2,
+      "body_start_frame": 3980,
+      "body_end_frame": 4156,
+      "reselected": false
+    },
+    {
+      "id": 7,
+      "file": "07_you_shangju.mp4",
+      "original_body_start_seconds": 225.8,
+      "body_start_frame": 5645,
+      "body_end_frame": 5791,
+      "reselected": false
+    },
+    {
+      "id": 8,
+      "file": "08_you_xialuo.mp4",
+      "original_body_start_seconds": 231.633,
+      "body_start_frame": 5791,
+      "body_end_frame": 5928,
+      "reselected": false
+    },
+    {
+      "id": 9,
+      "file": "09_zuo_shangju.mp4",
+      "original_body_start_seconds": 237.1,
+      "body_start_frame": 5928,
+      "body_end_frame": 6080,
+      "reselected": false
+    },
+    {
+      "id": 10,
+      "file": "10_zuo_xialuo.mp4",
+      "original_body_start_seconds": 243.2,
+      "body_start_frame": 6675,
+      "body_end_frame": 6828,
+      "reselected": true
+    },
+    {
+      "id": 11,
+      "file": "11_you_houqiao.mp4",
+      "original_body_start_seconds": 298.367,
+      "body_start_frame": 7459,
+      "body_end_frame": 7634,
+      "reselected": false
+    },
+    {
+      "id": 12,
+      "file": "12_you_houqiao_zhuanzheng.mp4",
+      "original_body_start_seconds": 305.367,
+      "body_start_frame": 8235,
+      "body_end_frame": 8346,
+      "reselected": true,
+      "selection_note": "Same-side return/turn in second demonstration, checked against source order"
+    },
+    {
+      "id": 13,
+      "file": "13_zuo_houqiao.mp4",
+      "original_body_start_seconds": 309.8,
+      "body_start_frame": 8345,
+      "body_end_frame": 8530,
+      "reselected": true,
+      "selection_note": "Same-side return/turn in second demonstration, checked against source order"
+    },
+    {
+      "id": 14,
+      "file": "14_zuo_houqiao_zhuanzheng.mp4",
+      "original_body_start_seconds": 317.2,
+      "body_start_frame": 8545,
+      "body_end_frame": 8674,
+      "reselected": true,
+      "selection_note": "Same-side return/turn in second demonstration, checked against source order"
+    },
+    {
+      "id": 15,
+      "file": "15_shangtuo_xiaan.mp4",
+      "original_body_start_seconds": 368.667,
+      "body_start_frame": 9217,
+      "body_end_frame": 9436,
+      "reselected": false
+    },
+    {
+      "id": 16,
+      "file": "16_youxuan_yaotou_baiwei.mp4",
+      "original_body_start_seconds": 392.6,
+      "body_start_frame": 9815,
+      "body_end_frame": 10138,
+      "reselected": false
+    },
+    {
+      "id": 17,
+      "file": "17_zuoxuan_yaotou_baiwei.mp4",
+      "original_body_start_seconds": 377.433,
+      "body_start_frame": 10755,
+      "body_end_frame": 11134,
+      "reselected": true
+    },
+    {
+      "id": 18,
+      "file": "18_liangshou_panzu.mp4",
+      "original_body_start_seconds": 457.467,
+      "body_start_frame": 11437,
+      "body_end_frame": 11784,
+      "reselected": false
+    },
+    {
+      "id": 19,
+      "file": "19_taishou_fanchuan.mp4",
+      "original_body_start_seconds": 471.367,
+      "body_start_frame": 11784,
+      "body_end_frame": 12043,
+      "reselected": false
+    },
+    {
+      "id": 20,
+      "file": "20_fanchuan_panzu.mp4",
+      "original_body_start_seconds": 481.733,
+      "body_start_frame": 12497,
+      "body_end_frame": 12678,
+      "reselected": true
+    },
+    {
+      "id": 21,
+      "file": "21_panzu_jushou.mp4",
+      "original_body_start_seconds": 489.0,
+      "body_start_frame": 13677,
+      "body_end_frame": 13835,
+      "reselected": true
+    },
+    {
+      "id": 22,
+      "file": "22_jushou_xiaan_fuwei.mp4",
+      "original_body_start_seconds": 590.967,
+      "body_start_frame": 14774,
+      "body_end_frame": 14883,
+      "reselected": false
+    },
+    {
+      "id": 23,
+      "file": "23_cuanquan_mabu.mp4",
+      "original_body_start_seconds": 595.333,
+      "body_start_frame": 14883,
+      "body_end_frame": 15002,
+      "reselected": false
+    },
+    {
+      "id": 24,
+      "file": "24_chuquan_shouquan.mp4",
+      "original_body_start_seconds": 600.1,
+      "body_start_frame": 15002,
+      "body_end_frame": 15214,
+      "reselected": false
+    },
+    {
+      "id": 25,
+      "file": "25_huanshou_chuquan_shouquan.mp4",
+      "original_body_start_seconds": 608.567,
+      "body_start_frame": 15648,
+      "body_end_frame": 15858,
+      "reselected": true
+    },
+    {
+      "id": 26,
+      "file": "26_jieshu_fuwei.mp4",
+      "original_body_start_seconds": 650.433,
+      "body_start_frame": 16261,
+      "body_end_frame": 16385,
+      "reselected": false
+    },
+    {
+      "id": 27,
+      "file": "27_tizhong.mp4",
+      "original_body_start_seconds": 655.4,
+      "body_start_frame": 16540,
+      "body_end_frame": 16675,
+      "reselected": true
+    },
+    {
+      "id": 28,
+      "file": "28_shuangshou_baofu.mp4",
+      "original_body_start_seconds": 703.367,
+      "body_start_frame": 17584,
+      "body_end_frame": 17803,
+      "reselected": false
+    },
+    {
+      "id": 29,
+      "file": "29_shoushi_tiaoxi.mp4",
+      "original_body_start_seconds": 712.133,
+      "body_start_frame": 17803,
+      "body_end_frame": 18150,
+      "reselected": false
+    }
+  ]
+}

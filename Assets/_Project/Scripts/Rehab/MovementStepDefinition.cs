@@ -9,6 +9,8 @@ namespace PicoElderCare.Rehab
         public string instruction;
         public float requiredHoldSeconds = 1.5f;
         public float timeoutSeconds = 25f;
+        public bool useEvaluationMovementId;
+        public RehabMovementId evaluationMovementId;
 
         public MovementStepDefinition()
         {

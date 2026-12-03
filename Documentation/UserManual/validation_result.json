@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "date": "2026-11-13",
+  "pages": 30,
+  "bookmarks": 30,
+  "html_image_references": 19,
+  "checks": [
+    "all_pages_rendered_and_visually_reviewed",
+    "text_boundaries",
+    "chinese_text",
+    "html_assets_and_navigation",
+    "screenshot_source_hashes"
+  ]
+}

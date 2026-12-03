@@ -49,7 +49,7 @@ namespace PicoElderCare.Rehab
                 Size = CardSize,
                 Title = "八段锦",
                 Subtitle = "舒展筋骨 · 经典养生",
-                Duration = "约 10 分钟",
+                Duration = "约 5 分钟",
                 Intensity = "强度轻",
                 ActionText = "开始训练",
                 UseLineHero = true,

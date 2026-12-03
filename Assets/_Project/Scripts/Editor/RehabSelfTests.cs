@@ -27,6 +27,7 @@ public static class RehabSelfTests
         BaduanjinDefinitionsContainEightMovements();
         BaduanjinCorePosesCanComplete();
         GuotiDetailedCatalogDefinesThirtyElderFriendlySlices();
+        MergedBaduanjinUsesElevenVideosAndCompleteSequences();
         GuotiDetailedSlicesUseIndependentCriteria();
         GuotiDetailedReturnSlicesDoNotReusePeakPoseRules();
         GuotiDetailedPunchSlicesRequireOppositeSidesAndReturn();
@@ -2382,6 +2383,81 @@ public static class RehabSelfTests
             default:
                 return CreateSample(1.6f, 1.15f, 1.16f);
         }
+    }
+
+    private static void MergedBaduanjinUsesElevenVideosAndCompleteSequences()
+    {
+        var movements = BaduanjinGuotiDetailedCatalog.CreateMergedMovements();
+        AssertTrue(movements.Length == 11 && BaduanjinGuotiDetailedCatalog.MergedVideoFiles.Length == 11,
+            "The approved training must contain eleven video movements.");
+        var expectedOriginalIds = new[] { 0, 2, 3, 5, 7, 9, 11, 13, 23, 27, 28 };
+        for (var i = 0; i < movements.Length; i++)
+        {
+            AssertTrue((int)movements[i].movementId == (int)RehabMovementId.Baduanjin_Guoti_00_WujiZhuang + expectedOriginalIds[i],
+                "Merged movements must preserve the original IDs and approved order.");
+            foreach (var step in movements[i].steps)
+                AssertTrue(step.useEvaluationMovementId &&
+                    !(step.evaluationMovementId >= RehabMovementId.Baduanjin_Guoti_15_ShangtuoXiaan &&
+                      step.evaluationMovementId <= RehabMovementId.Baduanjin_Guoti_22_JushouXiaanFuwei),
+                    "Removed sway and bend sections must not be scored.");
+        }
+
+        var go = new GameObject("MergedBaduanjinSequenceTest");
+        try
+        {
+            var evaluator = go.AddComponent<BaduanjinEvaluator>();
+            var neutral = CreateSample(1.6f, 1.15f, 1.16f);
+            var lift = movements[1];
+            AssertTrue(lift.StepCount == 2, "Lift heaven must require two sequences.");
+            evaluator.ResetForMovement(lift.movementId, neutral);
+            for (var step = 0; step < 2; step++)
+            {
+                AssertTrue(!evaluator.EvaluateStep(lift, step, neutral, 0.2f).sequenceCompleted,
+                    "A previous completed repetition must not complete the next repetition.");
+                evaluator.EvaluateStep(lift, step, CreateSample(1.6f, 1.25f, 1.26f), 0.2f);
+                for (var hold = 0; hold < 3; hold++)
+                    evaluator.EvaluateStep(lift, step, CreateSample(1.6f, 1.70f, 1.71f), 0.3f);
+                var result = evaluator.EvaluateStep(lift, step, neutral, 0.4f);
+                AssertTrue(result.sequenceCompleted, "Each lift must include rise, hold and return.");
+                AssertTrue(Mathf.Abs(result.completion01 - (step + 1) / 2f) < 0.01f,
+                    "First repetition must contribute only half of the merged movement.");
+            }
+
+            var movementEvaluator = go.AddComponent<MovementEvaluator>();
+            movementEvaluator.autoCreateDefaultBaduanjinDefinitions = false;
+            movementEvaluator.baduanjinEvaluator = evaluator;
+            movementEvaluator.movementDefinitions = new[] { movements[2] };
+            movementEvaluator.ResetEvaluation();
+            movementEvaluator.TryCaptureSessionBaseline(neutral);
+            var peak = CreateValidGuotiSliceSample(RehabMovementId.Baduanjin_Guoti_03_YouKaigong);
+            var opened = movementEvaluator.Evaluate(peak, 1f, false, 1f);
+            AssertTrue(!opened.targetReached && movementEvaluator.MovementResults.Count == 0,
+                "An open bow alone must not finish or record the merged video.");
+            var returned = movementEvaluator.Evaluate(neutral, 0.8f, false, 1.8f);
+            AssertTrue(returned.targetReached, "Return must inherit the preceding peak without requiring another bow.");
+            AssertTrue(returned.tempo > 0.8f, "Changing criteria must not count a synthetic jump from neutral as excessive speed.");
+            AssertTrue(movementEvaluator.MovementResults.Count == 0, "Wait for video end before recording the merged result.");
+            movementEvaluator.FinishCurrentMovementByTimer(12f, 0);
+            AssertTrue(movementEvaluator.MovementResults.Count == 1, "One merged video must produce one result.");
+
+            var punches = movements[8];
+            AssertTrue(punches.StepCount == 5, "Score waist preparation and four punches; each punch already includes its return.");
+            evaluator.ResetForMovement(punches.movementId, neutral);
+            evaluator.EvaluateStep(punches, 0, neutral, 1f);
+            for (var step = 1; step <= 4; step++)
+            {
+                var expected = step % 2 == 1 ? RehabMovementId.Baduanjin_Guoti_24_ChuquanShouquan : RehabMovementId.Baduanjin_Guoti_25_HuanshouChuquanShouquan;
+                var wrong = step % 2 == 1 ? RehabMovementId.Baduanjin_Guoti_25_HuanshouChuquanShouquan : RehabMovementId.Baduanjin_Guoti_24_ChuquanShouquan;
+                AssertTrue(punches.steps[step].evaluationMovementId == expected, "Punches must alternate sides twice.");
+                AssertTrue(!evaluator.EvaluateStep(punches, step, neutral, 0.4f).sequenceCompleted, "Each punch requires fresh motion.");
+                evaluator.EvaluateStep(punches, step, CreateValidGuotiSliceSample(wrong), 0.8f);
+                AssertTrue(!evaluator.EvaluateStep(punches, step, neutral, 0.8f).sequenceCompleted, "Wrong-side punch must not count.");
+                AssertTrue(!evaluator.EvaluateStep(punches, step, CreateValidGuotiSliceSample(expected), 0.8f).sequenceCompleted,
+                    "Punch extension must wait for the return.");
+                AssertTrue(evaluator.EvaluateStep(punches, step, neutral, 0.8f).sequenceCompleted, "Expected punch and return must count.");
+            }
+        }
+        finally { Object.DestroyImmediate(go); }
     }
 
     private static BaduanjinStepEvaluation EvaluateValidGuotiSliceSequence(

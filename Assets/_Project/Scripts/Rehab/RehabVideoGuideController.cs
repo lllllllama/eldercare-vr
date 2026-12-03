@@ -60,6 +60,25 @@ namespace PicoElderCare.Rehab
         public GameObject debugBorder;
         public RehabMovementVideoBinding[] bindings;
 
+        [Header("Preparation and recovery already encoded in the video")]
+        public bool videoIncludesPreparationAndRecovery;
+        [Min(0f)] public float videoPreparationSeconds = 3f;
+        [Min(0f)] public float videoRecoverySeconds = 3f;
+
+        public bool TryGetVideoPadding(string movementId, string movementName, out float preparation, out float recovery)
+        {
+            preparation = recovery = 0f;
+            if (!videoIncludesPreparationAndRecovery) return false;
+            var binding = FindBinding(movementId, movementName);
+            if (binding == null || binding.videoClip == null) return false;
+            var before = Mathf.Max(0f, videoPreparationSeconds);
+            var after = Mathf.Max(0f, videoRecoverySeconds);
+            if (binding.videoClip.length <= before + after || before + after <= 0f) return false;
+            preparation = before;
+            recovery = after;
+            return true;
+        }
+
         [SerializeField]
         private bool logVideoVisibilityDiagnostics = true;
 

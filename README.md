@@ -2,7 +2,7 @@
 
 实机交互与动作追踪由 [饶承坤 Chengkun Rao](https://lllllllama.github.io/embodied-ai/) 主导。
 
-> 首次体验请先阅读：[完整应用操作说明](USER_GUIDE.md)。内容覆盖设备准备、启动、手柄操作、腕部传感器配置、全部训练模块和退出应用。
+> 首次体验请先阅读：[图文手册 PDF](output/pdf/PICO康养应用图文使用手册.pdf) 或 [离线网页版](Documentation/UserManual/index.html)。完整文字说明见 [USER_GUIDE.md](USER_GUIDE.md)，全部按钮、窗口拖动与复位作用见 [功能与窗口对照](Documentation/UserManual/功能与窗口对照.md)。
 
 面向 PICO 一体机的适老化 VR/MR 康养训练原型。项目以“低学习成本、坐姿可用、减少误触、可追踪和可回归”为设计目标，仓库当前实现两条训练链路：
 
@@ -107,11 +107,12 @@ flowchart LR
 
 ### 康复训练
 
-- **八段锦**：当前详细流程拆分为 30 个适老动作切片，覆盖预备、托天、开弓、单举、后瞧、摇头摆尾、攀足、攒拳和收势等阶段。
+- **八段锦**：当前流程为 11 段合并视频，覆盖预备、托天、左右开弓、左右单举、左右后瞧、攒拳、提踵和收势。托天、提踵各两遍，出拳左右各两遍；本流程不包含摇头摆尾和攀足。
 - **太极**：包含起势、云手、野马分鬃、白鹤亮翅、搂膝拗步和收势 6 个训练动作。
 - 训练开始前采集自然姿态，冻结初始朝向并建立用户相对坐标系，减少身高、站位和之后看向 UI 对动作轴的影响。
 - 评估使用头部与双腕/双手的位置和方向，输出完成度、对称性、节奏、保持时间及提示语。
 - 八段锦支持按动作绑定的视频片段，视频面板可以独立于训练圈重新摆放、暂停和恢复。
+- 当前 11 段八段锦视频自带 3 秒渐亮准备和 3 秒渐黑调息，总视频时长约 4 分 42 秒；沿用稳定版单播放器，仅主体计时评分，合并片段内按原有步骤判定，每段记录一次结果，避免额外重复等待。重剪和验证步骤见 `Tools/RehabVideo/README.md`。
 - 训练包含准备、倒计时、动作执行、恢复、超时跳过、安全暂停和结束结果页。
 - 结果通过 `TrainingResultRecorder` 写入 `Application.persistentDataPath/RehabResults/*.json`，记录动作级完成度、对称性、节奏、安全警告和结束原因。
 
@@ -233,7 +234,7 @@ $Unity = 'C:\Program Files\Unity\Hub\Editor\2022.3.62f2c1\Editor\Unity.exe'
 | `PingPongPhysicsSelfTests.RunAll` | 碰撞 Solver、空气动力学、发球、旋转和高速扫掠。 |
 | `ArcherySelfTests.RunAll` | 拉弓、弹道、计分、辅助瞄准、坐姿校准、场景路由。 |
 | `DartsSelfTests.RunAll` | 速度映射、晚松手回溯、精确弹道、计分、换手和路由。 |
-| `RehabSelfTests.RunAll` | 康复动作、30 切片八段锦、太极、安全监控、结果、UI 布局、场景同步、追踪器与主入口交互。 |
+| `RehabSelfTests.RunAll` | 康复动作、11 段合并流程及原 30 切片判定、太极、安全监控、结果、UI 布局、场景同步、追踪器与主入口交互。 |
 | `PicoWristObjectTrackingSelfTests.RunAll` | 设备发现、绑定、校准、丢失恢复、显式配置门控和控制器降级。 |
 | `HealthGameMenuSelfTests.RunAll` | 健康游戏菜单布局与导航。 |
 | `RemoteInputSelfTests.RunAll` | 无头显远程输入状态和控制器 Rig。 |

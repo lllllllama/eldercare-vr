@@ -5,6 +5,52 @@ namespace PicoElderCare.Rehab
         private const float RequiredHoldSeconds = 0.8f;
         private const float TimeoutSeconds = 25f;
 
+        public const string MergedVideoFolder = "Assets/_Project/Videos/Rehab/Baduanjin/GuotiMerged/";
+        public static readonly string[] MergedVideoFiles =
+        {
+            "00_preparation.mp4", "01_lift_heaven.mp4", "02_right_bow.mp4",
+            "03_left_bow.mp4", "04_right_lift_lower.mp4", "05_left_lift_lower.mp4",
+            "06_right_look_return.mp4", "07_left_look_return.mp4", "10_punch_both_sides.mp4",
+            "11_heel_raises.mp4", "12_closing.mp4"
+        };
+
+        public static MovementDefinition[] CreateMergedMovements()
+        {
+            return new[]
+            {
+                Merge("无极桩与抱球预备", RehabMovementId.Baduanjin_Guoti_00_WujiZhuang, RehabMovementId.Baduanjin_Guoti_01_BaoqiuZhuang),
+                Merge("两手托天理三焦（两遍）", RehabMovementId.Baduanjin_Guoti_02_LiangshouTuotian, RehabMovementId.Baduanjin_Guoti_02_LiangshouTuotian),
+                Merge("右开弓与并步回收", RehabMovementId.Baduanjin_Guoti_03_YouKaigong, RehabMovementId.Baduanjin_Guoti_04_YouKaigongBingbu),
+                Merge("左开弓与并步回收", RehabMovementId.Baduanjin_Guoti_05_ZuoKaigong, RehabMovementId.Baduanjin_Guoti_06_ZuoKaigongBingbu),
+                Merge("右上举与下落", RehabMovementId.Baduanjin_Guoti_07_YouShangju, RehabMovementId.Baduanjin_Guoti_08_YouXialuo),
+                Merge("左上举与下落", RehabMovementId.Baduanjin_Guoti_09_ZuoShangju, RehabMovementId.Baduanjin_Guoti_10_ZuoXialuo),
+                Merge("右后瞧与转正", RehabMovementId.Baduanjin_Guoti_11_YouHouqiao, RehabMovementId.Baduanjin_Guoti_12_YouHouqiaoZhuanzheng),
+                Merge("左后瞧与转正", RehabMovementId.Baduanjin_Guoti_13_ZuoHouqiao, RehabMovementId.Baduanjin_Guoti_14_ZuoHouqiaoZhuanzheng),
+                // Each punch criterion already includes its return; do not score the last return twice.
+                Merge("左右出拳收拳（各两遍）", RehabMovementId.Baduanjin_Guoti_23_CuanquanMabu,
+                    RehabMovementId.Baduanjin_Guoti_24_ChuquanShouquan, RehabMovementId.Baduanjin_Guoti_25_HuanshouChuquanShouquan,
+                    RehabMovementId.Baduanjin_Guoti_24_ChuquanShouquan, RehabMovementId.Baduanjin_Guoti_25_HuanshouChuquanShouquan),
+                Merge("提踵（两遍）", RehabMovementId.Baduanjin_Guoti_27_Tizhong),
+                Merge("抱腹与收势调息", RehabMovementId.Baduanjin_Guoti_28_ShuangshouBaofu, RehabMovementId.Baduanjin_Guoti_29_ShoushiTiaoxi)
+            };
+        }
+
+        private static MovementDefinition Merge(string name, params RehabMovementId[] criteria)
+        {
+            var steps = new MovementStepDefinition[criteria.Length];
+            for (var i = 0; i < criteria.Length; i++)
+            {
+                var instruction = GetInstruction(criteria[i]);
+                steps[i] = new MovementStepDefinition(name, instruction, RequiredHoldSeconds, TimeoutSeconds)
+                {
+                    useEvaluationMovementId = true,
+                    evaluationMovementId = criteria[i]
+                };
+            }
+            return new MovementDefinition(criteria[0], name, steps[0].instruction, steps);
+        }
+
+        // Retain the original criteria catalog for legacy data and independent evaluator tests.
         public static MovementDefinition[] CreateMovements()
         {
             return new[]

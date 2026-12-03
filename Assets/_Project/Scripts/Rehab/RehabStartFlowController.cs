@@ -24,6 +24,7 @@ namespace PicoElderCare.Rehab
         public float startPreparationDelaySeconds = 5f;
         public float preMovementCountdownSeconds = 3f;
         public float movementRecoveryDelaySeconds = 3f;
+        public bool preparationIncludedInVideo;
 
         private const string WaitingPrompt = "请站稳并准备开始";
         private const string PreparationPrompt = "请放好手柄，保持站稳";
@@ -236,7 +237,8 @@ namespace PicoElderCare.Rehab
             switch (_state)
             {
                 case RehabStartFlowState.StartPreparation:
-                    BeginCountdown(false);
+                    if (preparationIncludedInVideo) CompleteCountdown();
+                    else BeginCountdown(false);
                     break;
                 case RehabStartFlowState.MovementRecovery:
                     BeginCountdown(true);
