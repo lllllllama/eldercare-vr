@@ -60,6 +60,12 @@ namespace PicoElderCare.Rehab
             SceneManager.LoadScene(rehabSceneName);
         }
 
+        public void LoadMemoryAlbum()
+        {
+            if (!Application.CanStreamedLevelBeLoaded("05_MemoryAlbum")) return;
+            SceneManager.LoadSceneAsync("05_MemoryAlbum");
+        }
+
         public void OpenTrackerSettings()
         {
             var canvas = htmlStyleMainCanvas != null

@@ -40,8 +40,10 @@ public static class MainEntryInteractionSelfTests
             var travel = FindButton(canvasObject.transform, "Panel/Module_Travel");
             var memory = FindButton(canvasObject.transform, "Panel/Module_Memory");
             AssertTrue(healthGame.GetComponent<TechModuleCardMotion>() != null && rehab.GetComponent<TechModuleCardMotion>() != null, "Functional module cards should keep TechModuleCardMotion.");
-            AssertTrue(travel != null && !travel.interactable && memory != null && !memory.interactable, "Travel and Memory should remain disabled.");
-            AssertTrue(travel.GetComponent<RehabButtonHoverFeedback>() == null && memory.GetComponent<RehabButtonHoverFeedback>() == null, "Disabled module cards must not gain ordinary button hover feedback.");
+            AssertDisabledWithoutFeedback(travel, "Travel");
+            AssertTrue(memory != null && memory.interactable && memory.GetComponent<TechModuleCardMotion>() != null,
+                "Memory should be active with the same card interaction as other modules.");
+            AssertPersistentAction(memory, "LoadMemoryAlbum", "Memory");
 
             var settings = FindButton(canvasObject.transform, "Panel/SafeBar/Settings");
             AssertPersistentAction(settings, "OpenTrackerSettings", "Settings");

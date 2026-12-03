@@ -22,7 +22,7 @@ namespace PicoElderCare.Rehab
         public static readonly Vector2 PanelSize = ElderCareMenuDesignTokens.MainEntryPanelSize;
         public static readonly Vector2 CardSize = ElderCareMenuDesignTokens.MainEntryCardSize;
         public static readonly Vector2 SafeButtonSize = ElderCareMenuDesignTokens.MainEntrySafeButtonSize;
-        public const int CurrentGeneratedUiVersion = 1;
+        public const int CurrentGeneratedUiVersion = 2;
 
         private const string IconTableTennis = "table_tennis";
         private const string IconLotus = "lotus";
@@ -30,7 +30,7 @@ namespace PicoElderCare.Rehab
         private const string IconCamera = "camera";
         private const string RequiredChineseGlyphs = "\u5f20\u5976\u4e0a\u5348\u597d\u667422\u00b0915\u5065\u5eb7\u6e38\u620f\u52a8\u8111\u53c8\u5f00\u5fc3\u5eb7\u590d\u8fd0\u4eca\u65e53\u4e2a\u4f5cVR\u65c5\u6e38\u8db3\u4e0d\u51fa\u6237\u770b\u4e16\u754c\u5f80\u65e5\u65f6\u5149\u56de\u5230\u4ece\u524d\u5f85\u63a5\u5165\u8bbe\u7f6e\u6211\u7684\u6392\u884c\u699c\u5df2\u63a5\u5165\u5176\u4ed6\u529f\u80fd\u6682\u65f6\u4fdd\u7559\u7a7a\u72b6\u6001\u5361\u7247\u60ac\u505c\u4f1a\u653e\u5927\u5e95\u90e8\u4e3a\u548c\u8f7b\u677e\u953b\u70bc\u8212\u7f13\u8bad\u7ec3\u517b\u751f\u91cd\u6e29\u719f\u6089\u8bb0\u5fc6\u5f00\u59cb\u4f53\u9a8c"
             + "确定要退出应用吗？退出后将返回PICO系统界面继续使用"
-            + "对准可用按钮即可操作；部分功能正在完善中";
+            + "对准可用按钮即可操作；部分功能正在完善中开始回忆";
 
         private static readonly Color RoomBase = new Color(0.20f, 0.15f, 0.10f, 0.08f);
         private static readonly Color RoomWarmGlow = new Color(1f, 0.86f, 0.62f, 0.09f);
@@ -139,7 +139,7 @@ namespace PicoElderCare.Rehab
             CreateModuleCard(panel.transform, "Module_HealthGame", IconTableTennis, ElderCareIconType.TableTennis, "健康运动", "活动身体 · 轻松锻炼", "开始体验", new Vector2(-363f, 14f), ElderCareMenuDesignTokens.Jade, true, loadHealthAction, 0f);
             CreateModuleCard(panel.transform, "Module_Rehab", IconLotus, ElderCareIconType.Heart, "康复运动", "舒缓训练 · 健康养生", "开始训练", new Vector2(-121f, 14f), ElderCareMenuDesignTokens.Amber, true, loadRehabAction, 0.05f);
             CreateModuleCard(panel.transform, "Module_Travel", IconLuggage, ElderCareIconType.MapPin, "VR 旅游", "足不出户看世界", "待接入", new Vector2(121f, 14f), ElderCareMenuDesignTokens.GoldDeep, false, null, 0.1f);
-            CreateModuleCard(panel.transform, "Module_Memory", IconCamera, ElderCareIconType.Video, "往日时光", "重温熟悉的记忆", "待接入", new Vector2(363f, 14f), ElderCareMenuDesignTokens.Coral, false, null, 0.15f);
+            CreateModuleCard(panel.transform, "Module_Memory", IconCamera, ElderCareIconType.Video, "往日时光", "重温熟悉的记忆", "开始回忆", new Vector2(363f, 14f), ElderCareMenuDesignTokens.Coral, true, LoadMemoryAlbum, 0.15f);
 
             CreateSafeBar(panel.transform);
             CreateWindowControls(transform);
@@ -431,6 +431,12 @@ namespace PicoElderCare.Rehab
         {
             ResolveReferences();
             if (menu != null) menu.LoadRehab();
+        }
+
+        private void LoadMemoryAlbum()
+        {
+            ResolveReferences();
+            if (menu != null) menu.LoadMemoryAlbum();
         }
 
         private Button CreateButton(Transform parent, string name, string label, Vector2 size, Vector2 position, bool enabled)
